@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Free Software Foundation, Inc.
+ * Copyright 2025 Free Software Foundation, Inc.
  *
  * This file is part of GNU Radio
  *
@@ -30,15 +30,24 @@ namespace py = pybind11;
 void bind_multi_block(py::module& m)
 {
 
-    using multi_block = ::gr::bluetooth::multi_block;
+    using multi_block    = ::gr::bluetooth::multi_block;
 
 
-    py::class_<multi_block,
-               gr::sync_block,
-               gr::block,
-               gr::basic_block,
-               std::shared_ptr<multi_block>>(m, "multi_block", D(multi_block))
+    py::class_<multi_block, gr::sync_block, gr::block, gr::basic_block,
+        std::shared_ptr<multi_block>>(m, "multi_block", D(multi_block))
 
 
         ;
+
+
+
+
 }
+
+
+
+
+
+
+
+

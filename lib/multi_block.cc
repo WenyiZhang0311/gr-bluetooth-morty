@@ -102,6 +102,7 @@ namespace gr {
       int channel_history = (int) (d_channel_filter.size( ) +
                                    d_ddc_decimation_rate * d_interp->ntaps());
       int noise_history   = (int) d_noise_filter.size( );
+      //printf("Channel history:%d,Noise history:%d",channel_history,noise_history);
       if (channel_history > noise_history) {
         history_required += channel_history;
         d_first_channel_sample = 0;
@@ -193,7 +194,7 @@ namespace gr {
         gr::filter::freq_xlating_fir_filter_ccf::sptr ddc = ddci->second;
         int ddc_samples = ninput_items - (ddc->history( ) - 1) - d_first_channel_sample;
 		// This changes how many iterations it takes to crash... Definitely on to something.
-		//printf("ddc_samples: %i\n", ddc_samples);
+    //printf("ddc_samples_input: %i\n", ddc_samples);
 		//printf("fcs: %i\n", d_first_channel_sample);
         gr_vector_const_void_star ddc_in( 1 );
         ddc_in[0] = &(((gr_complex *) in[0])[d_first_channel_sample]);
@@ -223,7 +224,7 @@ namespace gr {
       else {
         energy = 1.0;
       }
-
+      //printf("ddc_noutput_item:%d",ddc_noutput_items);
       return ddc_noutput_items;
     }
 

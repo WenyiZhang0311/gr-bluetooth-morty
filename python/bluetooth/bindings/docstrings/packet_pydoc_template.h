@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Free Software Foundation, Inc.
+ * Copyright 2025 Free Software Foundation, Inc.
  *
  * This file is part of GNU Radio
  *
@@ -202,6 +202,9 @@
  static const char *__doc_gr_bluetooth_le_packet_sniff_aa = R"doc()doc";
 
 
+ static const char *__doc_gr_bluetooth_le_packet_air_to_host8_flip = R"doc()doc";
+
+
  static const char *__doc_gr_bluetooth_le_packet_decode_header = R"doc()doc";
 
 
@@ -218,6 +221,27 @@
 
 
  static const char *__doc_gr_bluetooth_le_packet_get_AA = R"doc()doc";
+
+
+ static const char *__doc_gr_bluetooth_le_packet_get_index = R"doc()doc";
+
+
+ static const char *__doc_gr_bluetooth_le_packet_get_pdu_length = R"doc()doc";
+
+
+ static const char *__doc_gr_bluetooth_le_packet_get_bd_string = R"doc()doc";
+
+
+ static const char *__doc_gr_bluetooth_le_packet_get_bd_ints = R"doc()doc";
+
+
+ static const char *__doc_gr_bluetooth_le_packet_contact_tracing = R"doc()doc";
+
+
+ static const char *__doc_gr_bluetooth_le_packet_get_PDU_type = R"doc()doc";
+
+
+ static const char *__doc_gr_bluetooth_le_packet_le_crc_check = R"doc()doc";
 
 
  static const char *__doc_gr_bluetooth_le_packet_get_channel = R"doc()doc";

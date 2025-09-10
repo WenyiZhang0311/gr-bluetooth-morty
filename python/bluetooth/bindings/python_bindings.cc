@@ -61,7 +61,5 @@ PYBIND11_MODULE(bluetooth_python, m)
     bind_multi_LAP(m);
     bind_multi_sniffer(m);
     bind_multi_UAP(m);
-    bind_packet(m);
-    bind_piconet(m);
     // ) END BINDING_FUNCTION_CALLS
 }

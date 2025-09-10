@@ -34,8 +34,6 @@ list(APPEND bluetooth_python_files
     multi_LAP_python.cc
     multi_sniffer_python.cc
     multi_UAP_python.cc
-    packet_python.cc
-    piconet_python.cc
     python_bindings.cc)
 
 GR_PYBIND_MAKE_OOT(bluetooth

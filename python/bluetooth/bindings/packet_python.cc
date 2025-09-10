@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Free Software Foundation, Inc.
+ * Copyright 2025 Free Software Foundation, Inc.
  *
  * This file is part of GNU Radio
  *
@@ -14,7 +14,7 @@
 /* BINDTOOL_GEN_AUTOMATIC(0)                                                       */
 /* BINDTOOL_USE_PYGCCXML(0)                                                        */
 /* BINDTOOL_HEADER_FILE(packet.h)                                        */
-/* BINDTOOL_HEADER_FILE_HASH(7e7aead1a9d78212759a54210dda99ca)                     */
+/* BINDTOOL_HEADER_FILE_HASH(e7759d21828c4230d330f70e7646beaa)                     */
 /***********************************************************************************/
 
 #include <pybind11/complex.h>
@@ -38,7 +38,19 @@ void bind_packet(py::module& m)
     py::class_<packet,
         std::shared_ptr<packet>>(m, "packet", D(packet))
 
-        .def_static("sniff_packet",&packet::sniff_packet,
+        .def(py::init<>(),D(packet,packet,0))
+        .def(py::init<char *,int,double>(),           py::arg("stream"),
+           py::arg("length"),
+           py::arg("freq") = 0.,
+           D(packet,packet,1)
+        )
+        .def(py::init<gr::bluetooth::packet const &>(),           py::arg("arg0"),
+           D(packet,packet,2)
+        )
+
+
+        
+        .def_static("sniff_packet",&packet::sniff_packet,       
             py::arg("stream"),
             py::arg("stream_length"),
             py::arg("freq"),
@@ -173,23 +185,11 @@ void bind_packet(py::module& m)
     py::class_<classic_packet, gr::bluetooth::packet,
         std::shared_ptr<classic_packet>>(m, "classic_packet", D(classic_packet))
 
-        // NOTE: issue with overloaded functions, automated tools don't
-        // generate correct code
-        // https://lists.gnu.org/archive/html/discuss-gnuradio/2021-01/msg00206.html
-        .def(py::init((std::shared_ptr<classic_packet>(*)(char*, int)) &
-                      classic_packet::make),
-             py::arg("stream"),
-             py::arg("length"),
-             D(classic_packet, make, 0))
-
-
-        .def(py::init((std::shared_ptr<classic_packet>(*)(char*, int, uint32_t, double)) &
-                      classic_packet::make),
-             py::arg("stream"),
-             py::arg("length"),
-             py::arg("clkn"),
-             py::arg("freq"),
-             D(classic_packet, make, 1))
+        .def(py::init(&classic_packet::make),
+           py::arg("stream"),
+           py::arg("length"),
+           D(classic_packet,make)
+        )
         
 
 
@@ -425,6 +425,14 @@ void bind_packet(py::module& m)
 
 
         
+        .def_static("air_to_host8_flip",&le_packet::air_to_host8_flip,       
+            py::arg("arg0"),
+            py::arg("arg1"),
+            D(le_packet,air_to_host8_flip)
+        )
+
+
+        
         .def("decode_header",&le_packet::decode_header,       
             D(le_packet,decode_header)
         )
@@ -457,6 +465,48 @@ void bind_packet(py::module& m)
         
         .def("get_AA",&le_packet::get_AA,       
             D(le_packet,get_AA)
+        )
+
+
+        
+        .def("get_index",&le_packet::get_index,       
+            D(le_packet,get_index)
+        )
+
+
+        
+        .def("get_pdu_length",&le_packet::get_pdu_length,       
+            D(le_packet,get_pdu_length)
+        )
+
+
+        
+        .def("get_bd_string",&le_packet::get_bd_string,       
+            D(le_packet,get_bd_string)
+        )
+
+
+        
+        .def("get_bd_ints",&le_packet::get_bd_ints,       
+            D(le_packet,get_bd_ints)
+        )
+
+
+        
+        .def("contact_tracing",&le_packet::contact_tracing,       
+            D(le_packet,contact_tracing)
+        )
+
+
+        
+        .def("get_PDU_type",&le_packet::get_PDU_type,       
+            D(le_packet,get_PDU_type)
+        )
+
+
+        
+        .def("le_crc_check",&le_packet::le_crc_check,       
+            D(le_packet,le_crc_check)
         )
 
 
